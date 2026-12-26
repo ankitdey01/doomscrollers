@@ -1,0 +1,17 @@
+{
+  "format": "RGBA WebP",
+  "sheetSize": 1408,
+  "frameSize": 352,
+  "columns": 4,
+  "rows": 4,
+  "pets": ["doomcat", "void", "mochi", "byte", "ember", "boo"],
+  "default": "doomcat",
+  "frames": [
+    "idle", "half_blink", "blink", "listening",
+    "thinking", "happy", "confused", "sleeping",
+    "left", "right", "up", "down",
+    "pressed", "held", "dragged", "surprised"
+  ],
+  "blinkSequence": [0, 1, 2, 1, 0]
+}
+

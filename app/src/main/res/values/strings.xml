@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Doomscrollers</string>
+    <string name="read_failed">Couldn’t load settings. Tap to retry.</string>
+    <string name="save_failed">Couldn’t save the change. Try again.</string>
+    <string name="reduce_motion">Reduce motion</string>
+    <string name="settings">Settings</string>
+    <string name="close">Close settings</string>
+    <string name="preview">%1$s preview</string>
+    <string name="react">Make %1$s happy</string>
+    <string name="start">Start listening</string>
+    <string name="stop">Stop</string>
+    <string name="gesture_description">Shows your floating pet and performs taps, swipes and bounded holds for your voice commands. Uses window identifiers and bounds to block gestures on system dialogs. Does not read screen text or controls.</string>
+    <string name="access_title">Allow gestures in other apps</string>
+    <string name="access_explanation">Doomscrollers uses Android Accessibility to show the pet and perform taps, swipes and short holds in the app you’re using. A double tap can like a post. Android includes screen access with the window information needed to stop gestures on dialogs and app changes. Doomscrollers checks window identity and size. It never reads screen text or controls.\n\nOpen Accessibility and turn on Doomscrollers. You can turn it off there at any time.</string>
+    <string name="access_open">Open Accessibility</string>
+    <string name="cancel">Cancel</string>
+</resources>
