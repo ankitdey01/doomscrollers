@@ -41,6 +41,9 @@ internal fun SettingsSheet(settings: Settings, saveFailed: Boolean, close: () ->
             privacyError?.let { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
             if (saveFailed) Text(stringResource(R.string.save_failed))
             Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
+                app.session.voiceLog?.let { log ->
+                    Group("Voice log", "Debug · transcripts and actions") { VoiceLogPanel(log) }
+                }
                 Group("Speech", if (settings.speech.small) "Small" else "Tiny") {
                     ModelControls(settings.speech)
                     SettingSlider("Voice sensitivity", (100 - settings.speech.threshold * 100).roundToInt(), "%", 20..80, 5) {

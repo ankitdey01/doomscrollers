@@ -19,6 +19,8 @@ internal class VoiceStream(
     private var pending: TranscriptLine? = null
     private var quietSamples = 0
     private var multiple = false
+    var debugUpdates: List<TranscriptLine> = emptyList()
+        private set
     var speaking = false
         private set
 
@@ -50,6 +52,9 @@ internal class VoiceStream(
         check(JNI.moonshineAddAudioToStream(model, stream, audio, SAMPLE_RATE, 0) == 0)
         val result = checkNotNull(JNI.moonshineTranscribeStream(model, stream, 0))
         val line = result.lines.lastOrNull { it.isUpdated || it.isNew }
+        if (BuildConfig.DEBUG) {
+            debugUpdates = if (line == null) emptyList() else result.lines.filter { it.isUpdated || it.isNew }
+        }
         if (line == null) {
             val final = pending ?: return null
             quietSamples += audio.size
@@ -72,6 +77,7 @@ internal class VoiceStream(
     }
 
     fun reset() {
+        debugUpdates = emptyList()
         speaking = false
         pending = null
         multiple = false
