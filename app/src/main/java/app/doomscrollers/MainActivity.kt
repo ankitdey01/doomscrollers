@@ -123,7 +123,10 @@ class MainActivity : ComponentActivity() {
                 title = { Text(if (denied) "Microphone access needed" else "Listen for commands") },
                 text = {
                     Text(if (denied) "Allow Microphone under App info → Permissions, then start again."
-                    else "Your microphone stays on while you use other apps. Speech is processed on this device by default. Audio and transcripts aren’t saved.\n\nTap the pet to mute. Locking pauses listening. Allow notifications for Mute and Stop controls.")
+                    else "Your microphone stays on while you use other apps. Speech is processed on this device by default. " +
+                        (if (BuildConfig.DEBUG) "Debug builds keep transcripts in memory in Settings → Voice log until cleared or the next session."
+                        else "Audio and transcripts aren’t saved.") +
+                        "\n\nTap the pet to mute. Locking pauses listening. Allow notifications for Mute and Stop controls.")
                 },
                 confirmButton = {
                     TextButton(onClick = {

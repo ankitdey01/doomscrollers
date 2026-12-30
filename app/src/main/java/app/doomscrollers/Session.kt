@@ -19,6 +19,7 @@ internal enum class EffectState(val label: String) { ON("active"), OFF("inactive
 internal data class Phase(val mode: Mode = Mode.STOPPED, val run: Long = 0, val input: Long? = null)
 
 internal class Session {
+    val voiceLog = if (BuildConfig.DEBUG) VoiceLog() else null
     private val current = MutableStateFlow(Phase())
     val state = current.asStateFlow()
     val mode get() = state.value.mode
@@ -46,12 +47,14 @@ internal class Session {
     private fun change(mode: Mode) {
         val run = current.value.run + if (this.mode == Mode.STOPPED && mode == Mode.STARTING) 1 else 0
         interrupt()
+        voiceLog?.endInput()
         audio.value = null
         current.value = Phase(mode, run, if (mode == Mode.STARTING) ++nextInput else null)
     }
 
     fun start() {
         if (mode == Mode.STOPPED) {
+            voiceLog?.clear()
             error.value = null
             change(Mode.STARTING)
         }

@@ -167,9 +167,15 @@ class ListeningService : Service() {
             val line = stream.accept(audio)
             readings.observe(status.speakerPlayback, stream.speaking, status.level, audio.size)
             // The recorder creates a fresh snapshot twice a second.
-            if (line == null && previous === status) return@record
+            val updates = stream.debugUpdates
+            if (line == null && previous === status && updates.isEmpty()) return@record
             withContext(Dispatchers.Main) {
                 if (session.state.value.input != input) return@withContext
+                session.voiceLog?.let { log ->
+                    updates.forEachIndexed { index, update ->
+                        log.observe(update.text, update.isComplete, index == updates.lastIndex)
+                    }
+                }
                 if (previous !== status) {
                     previous = status
                     session.audio.value = status.copy(
